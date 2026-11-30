@@ -20,7 +20,8 @@ Den Schnitt habe ich in B12 mit dieser Formel berechnet:
 
 Das Ergebnis ist 4.6. Die Summe der Noten ist 46, geteilt durch 10 ergibt 4.6.
 
-<img width="249" height="355" alt="grades" src="https://github.com/user-attachments/assets/47223c1c-0c14-4557-b962-fa498da5e209" />
+<img width="249" height="355" alt="Screenshot 2026-11-30 132535" src="https://github.com/user-attachments/assets/2f39606d-5681-4614-81ef-ce0d19e7190c" />
+
 
 
 ## 2. Diagrammtypen
@@ -77,4 +78,7 @@ Für Häufigkeiten gibt es zwei Wege. Entweder manuell mit ZÄHLENWENN, oder aut
 | 5 | Hans Rosling, The Joy of Stats | offen |
 | 6 | Konsumentenpreise (Lernturbo) | offen |
 
-Ergebnisse zu Aufgabe 3 folgen.
+
+## Aufgabe 3: Parteizugehörigkeit
+
+<img width="949" height="446" alt="Screenshot 2026-11-30 143049" src="https://github.com/user-attachments/assets/21a9bd0f-a865-431b-8149-061ef362fcef" />
