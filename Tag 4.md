@@ -82,3 +82,92 @@ Für Häufigkeiten gibt es zwei Wege. Entweder manuell mit ZÄHLENWENN, oder aut
 ## Aufgabe 3: Parteizugehörigkeit
 
 <img width="949" height="446" alt="Screenshot 2026-11-30 143049" src="https://github.com/user-attachments/assets/21a9bd0f-a865-431b-8149-061ef362fcef" />
+
+
+### Daten
+
+| Partei | 1919 (%) | 2019 (%) |
+|---|---|---|
+| SP | 23.5 | 16.8 |
+| SVP | 15.3 | 25.6 |
+
+| Partei | Wähleranteil 2019 (%) |
+|---|---|
+| SVP | 25.6 |
+| SP | 16.8 |
+| FDP | 15.1 |
+| GPS | 13.2 |
+| CVP | 11.4 |
+| GLP | 7.8 |
+| BDP | 2.4 |
+| EVP | 2.1 |
+| EDU | 1.0 |
+| Lega | 0.8 |
+| PdA | 0.6 |
+| Sol. | 0.5 |
+| CSP | 0.3 |
+| FGA | 0.3 |
+| MCR | 0.2 |
+| SD | 0.1 |
+| Übrige | 1.8 |
+
+### Auswertung
+
+[Meine Auswertung folgt]
+## Aufgabe 4: Corona Situation
+
+### Tägliche Fallzahlen (Feb 2020 bis Aug 2021)
+
+<img width="891" height="437" alt="corona-faelle" src="https://github.com/user-attachments/assets/be274cc7-2aa7-447e-b633-cddd6adca40c" />
+
+### Bestätigte Fälle nach Altersklasse und Geschlecht
+
+<img width="895" height="441" alt="corona-alter" src="https://github.com/user-attachments/assets/836d387d-005e-432c-8621-e6a08bbb3a4d" />
+
+
+### Bestätigte Fälle nach Kanton
+
+<img width="893" height="439" alt="corona-kanton" src="https://github.com/user-attachments/assets/8b80ede9-8a56-4257-b407-214b781c2acb" />
+
+
+### Auswertung
+
+[Meine Auswertung folgt]
+## Aufgabe: Notenliste
+
+Aufgabe aus dem Slide: Die Datei Notenliste.xlsx bearbeiten und ergänzen.
+
+| Was berechnen | Hinweis |
+|---|---|
+| Notendurchschnitt | pro Lernende/r |
+| Zeugnisnote | pro Lernende/r, auf 0.5 gerundet (4.0, 4.5, 5.0 usw.) |
+| Höchste Zeugnisnote | |
+| Tiefste Zeugnisnote | |
+| Durchschnittliche Zeugnisnote | auf 1/10 gerundet |
+| Bestanden / Nicht bestanden | pro Lernende/r als Boolean, bestanden ab Zeugnisnote 4.0 |
+| Zeugnisnotendiagramm | X-Achse: Zeugnisnoten 1.0 bis 6.0, Y-Achse: Anzahl pro Note |
+
+### Notenliste mit Notendurchschnitt, Zeugnisnote und Bestanden
+
+<img width="810" height="421" alt="notenliste-tabelle" src="https://github.com/user-attachments/assets/c250226e-b51b-455e-bf0e-a0d533397e39" />
+
+### Auswertung und Diagramm
+
+<img width="1209" height="497" alt="notenliste-auswertung" src="https://github.com/user-attachments/assets/c1a9323a-f598-4526-9980-b0e0d42b6191" />
+
+| Kennzahl | Wert |
+|---|---|
+| Höchste Zeugnisnote | 6.0 |
+| Tiefste Zeugnisnote | 4.0 |
+| Durchschnittliche Zeugnisnote (auf 1/10 gerundet) | 4.7 |
+| Bestanden ab Zeugnisnote | 4.0 |
+
+| Zeugnisnote | Anzahl |
+|---|---|
+| 1.0 bis 3.5 | 0 |
+| 4.0 | 2 |
+| 4.5 | 10 |
+| 5.0 | 4 |
+| 5.5 | 1 |
+| 6.0 | 1 |
+
