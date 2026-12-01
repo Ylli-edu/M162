@@ -1,10 +1,10 @@
-# Tag 4: Tabellenkalkulation mit Excel
+# Modul 162: Daten analysieren und modellieren
 
-| | |
-|---|---|
-| **Modul** | 162, Teil 4 |
-| **Name** | Ylli Uka |
-| **Datum** | 30.11.2026 |
+## Lernjournal – Tag 4: Tabellenkalkulation mit Excel
+
+- **Autor:** Ylli Uka
+- **Datum:** 30.11.2026
+- **Modul:** M162
 
 ## Lernziele
 
