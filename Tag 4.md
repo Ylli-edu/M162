@@ -24,7 +24,7 @@ Das Ergebnis ist 4.6. Die Summe der Noten ist 46, geteilt durch 10 ergibt 4.6.
 
 
 
-## 2. Diagrammtypen
+## 2. Diagrammtypen(Theorie)
 
 Excel bietet viele Diagrammtypen an. Ich habe mir die Beispiele aus den Slides angeschaut.
 
@@ -43,7 +43,7 @@ Excel bietet viele Diagrammtypen an. Ich habe mir die Beispiele aus den Slides a
 
 Gestapelte Säulen zeigen Teilmengen innerhalb einer Gesamtmenge, zum Beispiel Geburten nach Geschlecht pro Monat.
 
-## 3. Diagramme richtig beschriften
+## 3. Diagramme richtig beschriften(Theorie)
 
 | Element | Was rein gehört |
 |---|---|
@@ -53,7 +53,7 @@ Gestapelte Säulen zeigen Teilmengen innerhalb einer Gesamtmenge, zum Beispiel G
 | Legende | Nur wenn mehrere Datenreihen vorhanden sind |
 | Gitternetz | Dezent, damit man die Werte ablesen kann |
 
-## 4. Excel-Funktionen
+## 4. Excel-Funktionen(Theorie)
 
 | Funktion | Bedeutung | Beispiel |
 |---|---|---|
