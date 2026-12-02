@@ -22,9 +22,7 @@ Das Ergebnis ist 4.6. Die Summe der Noten ist 46, geteilt durch 10 ergibt 4.6.
 
 <img width="249" height="355" alt="Screenshot 2026-11-30 132535" src="https://github.com/user-attachments/assets/2f39606d-5681-4614-81ef-ce0d19e7190c" />
 
-
-
-## 2. Diagrammtypen(Theorie)
+## 2. Diagrammtypen (Theorie)
 
 Excel bietet viele Diagrammtypen an. Ich habe mir die Beispiele aus den Slides angeschaut.
 
@@ -43,7 +41,7 @@ Excel bietet viele Diagrammtypen an. Ich habe mir die Beispiele aus den Slides a
 
 Gestapelte Säulen zeigen Teilmengen innerhalb einer Gesamtmenge, zum Beispiel Geburten nach Geschlecht pro Monat.
 
-## 3. Diagramme richtig beschriften(Theorie)
+## 3. Diagramme richtig beschriften (Theorie)
 
 | Element | Was rein gehört |
 |---|---|
@@ -53,7 +51,7 @@ Gestapelte Säulen zeigen Teilmengen innerhalb einer Gesamtmenge, zum Beispiel G
 | Legende | Nur wenn mehrere Datenreihen vorhanden sind |
 | Gitternetz | Dezent, damit man die Werte ablesen kann |
 
-## 4. Excel-Funktionen(Theorie)
+## 4. Excel-Funktionen (Theorie)
 
 | Funktion | Bedeutung | Beispiel |
 |---|---|---|
@@ -63,26 +61,40 @@ Gestapelte Säulen zeigen Teilmengen innerhalb einer Gesamtmenge, zum Beispiel G
 | KGRÖSSTE | k-grösster Wert, hier der drittgrösste | `=KGRÖSSTE(B2:B11;3)` |
 | MITTELWERT | Arithmetisches Mittel | `=MITTELWERT(B2:B11)` |
 | ZÄHLENWENN | Zählt Werte, die eine Bedingung erfüllen | `=ZÄHLENWENN(A2:A20;"<0")` |
-| WENN / UND | Prüft eine Bedingung | `=WENN(UND(B2>8;C2>1);"Ja";"NEIN")` |
+| WENN / UND / ODER | Prüft Bedingungen. Bei UND müssen alle stimmen, bei ODER reicht eine | `=WENN(UND(B2>8;C2>1);"Ja";"NEIN")` |
 
-Für Häufigkeiten gibt es zwei Wege. Entweder manuell mit ZÄHLENWENN, oder automatisch über Daten, Datenanalyse, Histogramm. Dafür muss das Add-In "Analyse-Funktionen" aktiviert sein.
+Für Häufigkeiten gibt es zwei Wege. Entweder manuell mit ZÄHLENWENN (oder HÄUFIGKEIT), oder automatisch über Daten, Datenanalyse, Histogramm. Dafür muss das Add-In "Analyse-Funktionen" aktiviert sein.
 
-## 5. Aufgaben
+## 5. Manipulation mit Diagrammen erkennen (Theorie)
 
-| Nr. | Aufgabe | Status |
-|---|---|---|
-| 1 | Theorie Diagrammtypen | erledigt |
-| 2 | Theorie Diagramme erstellen | erledigt |
-| 3 | Parteizugehörigkeit | in Arbeit |
-| 4 | Corona Situation | offen |
-| 5 | Hans Rosling, The Joy of Stats | offen |
-| 6 | Konsumentenpreise (Lernturbo) | offen |
+Auftrag im Slide: acht Diagramme auf Manipulation untersuchen. Die Musterlösung zeigt, was in den einzelnen Fällen verzerrt wird.
+
+| Fall | Was ist verzerrt |
+|---|---|
+| 1 | Die y-Achse zeigt nur einen Ausschnitt. Die grossen Ausschläge relativieren sich, wenn man den ganzen Wertebereich sieht. |
+| 2 | Der Zeitraum ist so gewählt, dass nur der Aufschwung sichtbar ist. Der Pfeil suggeriert einen Trend, den es so nicht gibt. |
+| 3 | Die unterschiedlich steilen Strassenstücke entstehen durch die Einteilung der waagrechten Achse. |
+| 4 | Lineare gegen logarithmische Skala auf der senkrechten Achse. Die Aussage über die Verantwortung der Präsidenten für die Verschuldung wird verzerrt. Dazu fehlen die Kaufkraftbereinigung und die Zunahme pro Amtszeit. |
+| 5 | Die Plüschtiere unterscheiden sich in der Grösse viel stärker, als es der Verkaufszuwachs rechtfertigt. |
+| 6 | Die Skala beginnt nicht bei null. |
+| 7 | Ein perspektivisches 3D-Kreisdiagramm lässt Sektoren je nach Ansicht grösser oder kleiner wirken. Besser ist ein 2D-Kreisdiagramm. |
+| 8 | Zwei völlig verschiedene Dinge werden in einen Zusammenhang gebracht (Korrelation ist nicht Kausalität). |
+
 
 
 ## Aufgabe 3: Parteizugehörigkeit
 
+### Stärkeverlauf der SP
+
 <img width="949" height="446" alt="Screenshot 2026-11-30 143049" src="https://github.com/user-attachments/assets/21a9bd0f-a865-431b-8149-061ef362fcef" />
 
+### SP und SVP in den Jahren 1919 und 2019
+
+<img width="758" height="396" alt="sp-svp-1919-2019" src="https://github.com/user-attachments/assets/a30e1a4c-7fa3-440b-91f7-4cd093d66456" />
+
+### Alle Parteien im Jahr 2019
+
+<img width="1025" height="443" alt="parteistaerke-2019" src="https://github.com/user-attachments/assets/3824dc37-7722-4cd1-a0a6-e33a673678b5" />
 
 ### Daten
 
@@ -111,7 +123,6 @@ Für Häufigkeiten gibt es zwei Wege. Entweder manuell mit ZÄHLENWENN, oder aut
 | SD | 0.1 |
 | Übrige | 1.8 |
 
-
 ## Aufgabe 4: Corona Situation
 
 ### Tägliche Fallzahlen (Feb 2020 bis Aug 2021)
@@ -122,10 +133,19 @@ Für Häufigkeiten gibt es zwei Wege. Entweder manuell mit ZÄHLENWENN, oder aut
 
 <img width="895" height="441" alt="corona-alter" src="https://github.com/user-attachments/assets/836d387d-005e-432c-8621-e6a08bbb3a4d" />
 
-
 ### Bestätigte Fälle nach Kanton
 
 <img width="893" height="439" alt="corona-kanton" src="https://github.com/user-attachments/assets/8b80ede9-8a56-4257-b407-214b781c2acb" />
+
+### Auswertung
+
+Die täglichen Fallzahlen zeigen zwei Wellen. Im Frühling 2020 gab es bis zu rund 1'500 Fälle pro Tag, im Herbst 2020 stieg die Zahl auf über 10'000. Danach sanken die Zahlen bis Juni 2021 und stiegen im Sommer wieder an. Die vielen Zacken in der Kurve kommen wahrscheinlich von den Wochenenden, an denen weniger Fälle gemeldet werden.
+
+Bei den Altersklassen gibt es die meisten Fälle zwischen 20 und 59 Jahren, die wenigsten bei Kindern unter 10. In den meisten Klassen liegen Männer und Frauen nah beieinander. Ab 80 Jahren gibt es deutlich mehr Fälle bei Frauen.
+
+Bei den Kantonen hat Zürich mit rund 120'000 Fällen die meisten, danach folgen Waadt, Bern und Genf. Am wenigsten Fälle haben kleine Kantone wie Appenzell Innerrhoden, Nidwalden und Obwalden.
+
+**Schlussfolgerung:** Corona kam in Wellen, und die Fallzahlen hängen stark von der Grösse der Kantone ab. Die Kantone lassen sich nur fair vergleichen, wenn man die Fälle pro Einwohner rechnet.
 
 ## Aufgabe: Notenliste
 
@@ -135,9 +155,7 @@ Aufgabe aus dem Slide: Die Datei Notenliste.xlsx bearbeiten und ergänzen.
 |---|---|
 | Notendurchschnitt | pro Lernende/r |
 | Zeugnisnote | pro Lernende/r, auf 0.5 gerundet (4.0, 4.5, 5.0 usw.) |
-| Höchste Zeugnisnote | |
-| Tiefste Zeugnisnote | |
-| Durchschnittliche Zeugnisnote | auf 1/10 gerundet |
+| Durchschnittliche Zeugnisnote | mit MITTELWERT, auf 1/10 gerundet |
 | Bestanden / Nicht bestanden | pro Lernende/r als Boolean, bestanden ab Zeugnisnote 4.0 |
 | Zeugnisnotendiagramm | X-Achse: Zeugnisnoten 1.0 bis 6.0, Y-Achse: Anzahl pro Note |
 
@@ -164,4 +182,3 @@ Aufgabe aus dem Slide: Die Datei Notenliste.xlsx bearbeiten und ergänzen.
 | 5.0 | 4 |
 | 5.5 | 1 |
 | 6.0 | 1 |
-
