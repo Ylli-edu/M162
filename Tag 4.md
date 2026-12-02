@@ -111,9 +111,7 @@ Für Häufigkeiten gibt es zwei Wege. Entweder manuell mit ZÄHLENWENN, oder aut
 | SD | 0.1 |
 | Übrige | 1.8 |
 
-### Auswertung
 
-[Meine Auswertung folgt]
 ## Aufgabe 4: Corona Situation
 
 ### Tägliche Fallzahlen (Feb 2020 bis Aug 2021)
@@ -129,10 +127,6 @@ Für Häufigkeiten gibt es zwei Wege. Entweder manuell mit ZÄHLENWENN, oder aut
 
 <img width="893" height="439" alt="corona-kanton" src="https://github.com/user-attachments/assets/8b80ede9-8a56-4257-b407-214b781c2acb" />
 
-
-### Auswertung
-
-[Meine Auswertung folgt]
 ## Aufgabe: Notenliste
 
 Aufgabe aus dem Slide: Die Datei Notenliste.xlsx bearbeiten und ergänzen.
