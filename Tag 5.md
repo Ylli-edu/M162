@@ -8,13 +8,13 @@
 
 ---
 
-# 📖 Teil 1: Theorie
+# 📖 Theorie: Relationale Datenbank
 
-## 1. Relationale Datenbank
+## Was ist das?
 
 Eine relationale Datenbank speichert Daten in Tabellen. Die Tabellen sind über Beziehungen miteinander verbunden. Man arbeitet mit SQL, zum Beispiel in MySQL, MariaDB oder Oracle. Das Gegenstück sind noSQL-Datenbanken wie MongoDB (Modul 165).
 
-## 2. Erwartungen an eine relationale Datenbank
+## Erwartungen an eine relationale Datenbank
 
 | Erwartung | Bedeutung |
 |-----------|-----------|
@@ -26,7 +26,7 @@ Eine relationale Datenbank speichert Daten in Tabellen. Die Tabellen sind über 
 | Redundanzfrei | Jede Information steht nur einmal da, sonst können sich die Kopien widersprechen |
 | Datenunabhängige Apps | Bei Datenänderungen funktionieren Eingabemasken und Programme weiter |
 
-## 3. Begriffe einer Tabelle
+## Begriffe einer Tabelle
 
 | Begriff | Bedeutung | Beispiel |
 |---------|-----------|----------|
@@ -39,9 +39,7 @@ Eine relationale Datenbank speichert Daten in Tabellen. Die Tabellen sind über 
 
 ---
 
-# ✏️ Teil 2: Aufgaben
-
-## Aufgabe: Fragen zur Tabelle Personen
+# ✏️ Aufgabe: Fragen zur Tabelle Personen
 
 Die Tabelle aus dem Slide:
 
@@ -64,3 +62,46 @@ Die Tabelle aus dem Slide:
 | 6 | Domäne von "Susi" (Vorname)? | Varchar (Text) |
 | 7 | Domäne von "2004" (Jahrgang)? | Integer (ganze Zahl) |
 | 8 | Domäne von "4" (P-Nr.)? | Integer (ganze Zahl) |
+
+---
+
+# 📖 Theorie: Redundanz und Inkonsistenz
+
+| Begriff | Bedeutung |
+|---------|-----------|
+| Redundanz | Dieselbe Information steht mehrfach in der Datenbank |
+| Inkonsistenz | Die Daten widersprechen sich (z.B. eine Person hat zwei verschiedene Wohnorte) |
+
+Redundanz ist gefährlich, weil sich die doppelten Einträge später widersprechen können.
+
+---
+
+# ✏️ Aufgabe: Probleme in der Tabelle finden
+
+Wo können bei dieser Tabelle Probleme auftreten (Inkonsistenz oder Redundanz) und wie kann man das verbessern?
+
+| P-Nr. | Name | Vorname | Jahrgang | PLZ | Ort | Kanton |
+|-------|------|---------|----------|-----|-----|--------|
+| 1 | Muster | Felix | 2001 | 8050 | Oerlikon | Zürich |
+| 2 | Meier | Susi | 2004 | 5430 | Wettingen | Aargau |
+| 3 | Huber | Max | 2005 | 8050 | Oerlikon | Zürich |
+| 4 | Egger | Anna | 2003 | 8645 | Jona | St. Gallen |
+| 2 | Meier | Susi | 2004 | 8704 | Herrliberg | Zürich |
+| 5 | Notter | Norbert | 2008 | 8050, 8304 | Oerlikon, Wallisellen | Zürich |
+
+**Lösung:**
+
+**Probleme:**
+
+- Die P-Nr. 2 kommt zweimal vor. Sie ist nicht eindeutig und kann so kein Primärschlüssel sein.
+- Susi Meier steht zweimal mit zwei verschiedenen Wohnorten (Wettingen und Herrliberg). Das ist ein Widerspruch (Inkonsistenz).
+- Norbert Notter hat in einem Feld zwei PLZ und zwei Orte. In ein Feld gehört nur ein Wert.
+- Oerlikon und Zürich stehen mehrmals da (Redundanz). Wenn sich etwas ändert, muss man jede Zeile ändern.
+- Wenn man Anna Egger löscht, ist auch der Ort Jona weg.
+
+**Verbesserung:** Die Tabelle in zwei Tabellen aufteilen:
+
+- Personen (P-Nr., Name, Vorname, Jahrgang, PLZ)
+- Wohnort (PLZ, Ort, Kanton)
+
+So steht jeder Ort nur einmal da. Die Personen sind über die PLZ mit dem Ort verbunden.
