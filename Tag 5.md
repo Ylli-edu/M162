@@ -150,4 +150,78 @@ Bemerkungen:
 
 Wie sieht das Entity-Relationship-Diagramm (ERD) von Personen und Wohnort aus, und welche Kardinalität hat die Beziehung?
 
-**Lösung:** Dafür braucht man zuerst die Kardinalitäten (Theorie auf Seite 10). Die Lösung folgt dort.
+**Lösung:** Die Beziehung ist **mc:1**.
+
+- Eine Person wohnt an genau einem Wohnort (1).
+- An einem Wohnort wohnen keine, eine oder mehrere Personen (mc).
+
+```
+Personen  mc ———— 1  Wohnort
+```
+
+---
+
+# 📖 Theorie: Kardinalitäten (Seite 10)
+
+Zwischen zwei Entitäten gibt es vier Kardinalitäten:
+
+| Zeichen | Bedeutung |
+|---------|-----------|
+| 1 | hat genau eine Entsprechung |
+| c | hat keine oder genau eine Entsprechung |
+| m | hat genau eine oder mehrere Entsprechungen |
+| mc | hat keine, eine oder mehrere Entsprechungen |
+
+Die Zahl bei einer Entität sagt, wie viele davon zur anderen Entität gehören.
+
+**Beispiel:**
+
+```
+Mutter  1 ———— m  Kind
+```
+
+- Die Mutter hat ein oder mehrere Kinder (m).
+- Jedes Kind gehört zu genau einer Mutter (1).
+
+---
+
+# 📖 Theorie: ERM und ERD (Seite 11)
+
+Diese Darstellung heisst Entitäten-Beziehungsdiagramm (Entity-Relationship-Diagramm, kurz ERD).
+
+| | ERM (Modell) | ERD (Diagramm) |
+|---|--------------|----------------|
+| Was ist es? | Beschreibung der Datenstruktur | Grafische Darstellung des Modells |
+| Wofür? | Planen und Verstehen, bevor man die Datenbank baut | Einfache Verständigung mit einer Grafik |
+| Inhalt | Entitäten, Attribute und Beziehungen | Zeichen wie Rechtecke für die Entitäten |
+| Zwischentabellen | Noch nicht eingezeichnet | Eingezeichnet |
+
+---
+
+# 📖 Theorie: Beziehungstypen (Seite 12)
+
+Beispiele mit Personen und Autos:
+
+| Typ | Bedeutung |
+|-----|-----------|
+| 1:1 | Eine Person hat genau ein Auto. Ein Auto gehört genau einer Person. |
+| c:1 | Eine Person hat genau ein Auto. Ein Auto gehört keiner oder einer Person. |
+| c:c | Eine Person hat kein oder ein Auto. Ein Auto gehört keiner oder einer Person. |
+| 1:m | Eine Person hat ein oder mehrere Autos. Ein Auto gehört genau einer Person. |
+| c:m | Eine Person hat ein oder mehrere Autos. Ein Auto gehört keiner oder einer Person. |
+| 1:mc | Eine Person hat kein, ein oder mehrere Autos. Ein Auto gehört genau einer Person. |
+| c:mc | Eine Person hat kein, ein oder mehrere Autos. Ein Auto gehört keiner oder einer Person. |
+
+Beispiel mit Geschäften und Lebensmitteln:
+
+| Typ | Bedeutung |
+|-----|-----------|
+| m:mc | Ein Geschäft verkauft kein, ein oder mehrere Lebensmittel. Ein Lebensmittel gibt es in einem oder mehreren Geschäften. |
+| mc:mc | Beides ist möglich: keins, eins oder mehrere. |
+| m:m | Viele auf beiden Seiten. Das geht nicht direkt, es braucht eine **Zwischentabelle**. |
+
+Bei m:m wird eine Zwischentabelle eingefügt. Aus einer Beziehung werden zwei:
+
+```
+Geschäft  1 ———— m  Zwischentabelle  m ———— 1  Lebensmittelgattung
+```
