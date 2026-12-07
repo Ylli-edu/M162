@@ -285,3 +285,24 @@ Wie lautet der Beziehungstyp von Personen und Wohnort?
 
 - Eine Person hat genau einen Wohnort (1).
 - Ein Wohnort hat keine, eine oder mehrere Personen (mc).
+
+---
+
+# ✏️ Aufgabe: Kardinalität bestimmen (Seite 17)
+
+In welcher Beziehung stehen diese Entitäten? Bei einigen muss man die Situation genauer beschreiben.
+
+**Lösung:**
+
+| Nr. | Beziehung | Typ | Erklärung |
+|-----|-----------|-----|-----------|
+| 1 | Mutter : Kind | 1:m | Eine Mutter hat ein oder mehrere Kinder. Ein Kind hat genau eine Mutter. |
+| 2 | CH-Frau : CH-Mann | c:c | Verheiratet: Eine Frau hat keinen oder einen Ehemann, und umgekehrt. |
+| 3 | Dozent : Lernender | m:mc | Ein Dozent hat keine, eine oder mehrere Lernende. Ein Lernender hat einen oder mehrere Dozenten. |
+| 4 | CH-Bundesrat : CH-Partei | mc:1 | Ein Bundesrat gehört genau einer Partei an. Eine Partei hat keinen, einen oder mehrere Bundesräte. |
+| 5 | Arzt : Fachgebiet | mc:m | Ein Arzt hat ein oder mehrere Fachgebiete. Ein Fachgebiet hat keinen, einen oder mehrere Ärzte. |
+| 6 | Person : Personalnummer | 1:1 | Gemeint ist ein Mitarbeiter. Er hat genau eine Nummer, und eine Nummer gehört genau einer Person. |
+| 7 | Fussballpartie : Schiedsrichter | mc:1 | Eine Partie hat genau einen Schiedsrichter. Ein Schiedsrichter leitet keine, eine oder mehrere Partien. |
+| 8 | Person : Telefonnummer | 1:mc | Eine Person hat keine, eine oder mehrere Nummern. Eine Nummer gehört einer Person. |
+| 9 | Fahrer : Fahrzeug | mc:mc | Ein Fahrer fährt kein, ein oder mehrere Fahrzeuge. Ein Fahrzeug hat keinen, einen oder mehrere Fahrer. |
+| 10 | CH-Bürger : CH-Pass | 1:c | Gemeint ist der gültige Pass. Ein Bürger hat keinen oder einen Pass. Ein Pass gehört genau einem Bürger. |
