@@ -225,3 +225,63 @@ Bei m:m wird eine Zwischentabelle eingefügt. Aus einer Beziehung werden zwei:
 ```
 Geschäft  1 ———— m  Zwischentabelle  m ———— 1  Lebensmittelgattung
 ```
+
+---
+
+# 📖 Theorie: Beziehungsarten (Seite 13)
+
+Die Beziehungstypen gehören zu drei Gruppen:
+
+- 🟥 Hierarchische Beziehungen
+- 🟩 Konditionelle Beziehungen
+- 🟦 Netzwerkförmige Beziehungen
+
+| Tabelle 1 \ Tabelle 2 | 1 | c | m | mc |
+|:----------------------:|:---:|:---:|:---:|:---:|
+| **1** | ⬜ 1:1 | 🟥 1:c | 🟥 1:m | 🟥 1:mc |
+| **c** | 🟥 c:1 | 🟩 c:c | 🟩 c:m | 🟩 c:mc |
+| **m** | 🟥 m:1 | 🟩 m:c | 🟦 m:m | 🟦 m:mc |
+| **mc** | 🟥 mc:1 | 🟩 mc:c | 🟦 mc:m | 🟦 mc:mc |
+
+**Hinweis:** 1:1 (⬜) ist in diesem Modul noch kein Thema. Wenn zwei Entitäten in einer 1:1-Beziehung stehen, kann man sie zu einer Entität zusammenfassen. In späteren Modulen gilt das nicht mehr.
+
+---
+
+# 📖 Theorie: ERD Kardinalität, Beispiele (Seite 14)
+
+```
+┌───────────┐ 1      1 ┌───────────┐
+│  Ehemann  ├──────────┤  Ehefrau  │
+└───────────┘          └───────────┘
+
+┌───────────┐ 1     mc ┌───────────┐
+│  Museum   ├──────────┤ Kunstwerk │
+└───────────┘          └───────────┘
+
+┌───────────┐ mc    mc ┌───────────┐
+│  Student  ├──────────┤ Professor │
+└───────────┘          └───────────┘
+```
+
+| Beispiel | Bedeutung |
+|----------|-----------|
+| Ehemann 1:1 Ehefrau | Jeder Entität ist genau eine andere Entität zugeordnet |
+| Museum 1:mc Kunstwerk | Ein Museum (Master) hat keine, eine oder mehrere Kunstwerke (Detail). Ein Kunstwerk gehört zu genau einem Museum. |
+| Student mc:mc Professor | Auf beiden Seiten können beliebig viele Entitäten stehen |
+
+---
+
+# ✏️ Aufgabe: Beziehungstyp der Personen-Aufgabe (Seite 15)
+
+Wie lautet der Beziehungstyp von Personen und Wohnort?
+
+**Lösung:** **mc:1**. Das ist eine hierarchische Beziehung (🟥).
+
+```
+┌───────────┐ mc     1 ┌───────────┐
+│ Personen  ├──────────┤  Wohnort  │
+└───────────┘          └───────────┘
+```
+
+- Eine Person hat genau einen Wohnort (1).
+- Ein Wohnort hat keine, eine oder mehrere Personen (mc).
