@@ -6,15 +6,11 @@
 - **Datum:** 07.12.2026
 - **Modul:** M162
 
----
-
-# 📖 Theorie: Relationale Datenbank
-
-## Was ist das?
+## Relationale Datenbank (Theorie)
 
 Eine relationale Datenbank speichert Daten in Tabellen. Die Tabellen sind über Beziehungen miteinander verbunden. Man arbeitet mit SQL, zum Beispiel in MySQL, MariaDB oder Oracle. Das Gegenstück sind noSQL-Datenbanken wie MongoDB (Modul 165).
 
-## Erwartungen an eine relationale Datenbank
+### Erwartungen an eine relationale Datenbank
 
 | Erwartung | Bedeutung |
 |-----------|-----------|
@@ -26,7 +22,7 @@ Eine relationale Datenbank speichert Daten in Tabellen. Die Tabellen sind über 
 | Redundanzfrei | Jede Information steht nur einmal da, sonst können sich die Kopien widersprechen |
 | Datenunabhängige Apps | Bei Datenänderungen funktionieren Eingabemasken und Programme weiter |
 
-## Begriffe einer Tabelle
+### Begriffe einer Tabelle
 
 | Begriff | Bedeutung | Beispiel |
 |---------|-----------|----------|
@@ -37,9 +33,7 @@ Eine relationale Datenbank speichert Daten in Tabellen. Die Tabellen sind über 
 | Primärschlüssel | Attribut, das jede Zeile eindeutig macht | P-Nr. |
 | Domäne | Datentyp der Werte einer Spalte | Integer (ganze Zahl), Varchar (Text) |
 
----
-
-# ✏️ Aufgabe: Fragen zur Tabelle Personen (Seite 4)
+## Aufgabe: Fragen zur Tabelle Personen (Seite 4)
 
 Die Tabelle aus dem Slide:
 
@@ -50,7 +44,7 @@ Die Tabelle aus dem Slide:
 | 3 | Huber | Max | 2005 | 8050 | Oerlikon | Zürich |
 | 4 | Egger | Anna | 2003 | 8645 | Jona | St. Gallen |
 
-**Lösung:**
+### Lösung
 
 | Nr. | Frage | Antwort |
 |-----|-------|---------|
@@ -63,9 +57,7 @@ Die Tabelle aus dem Slide:
 | 7 | Domäne von "2004" (Jahrgang)? | Integer (ganze Zahl) |
 | 8 | Domäne von "4" (P-Nr.)? | Integer (ganze Zahl) |
 
----
-
-# 📖 Theorie: Redundanz und Inkonsistenz
+## Redundanz und Inkonsistenz (Theorie)
 
 | Begriff | Bedeutung |
 |---------|-----------|
@@ -74,9 +66,7 @@ Die Tabelle aus dem Slide:
 
 Redundanz ist gefährlich, weil sich die doppelten Einträge später widersprechen können.
 
----
-
-# ✏️ Aufgabe: Probleme in der Tabelle finden (Seite 6)
+## Aufgabe: Probleme in der Tabelle finden (Seite 6)
 
 Wo können bei dieser Tabelle Probleme auftreten (Inkonsistenz oder Redundanz) und wie kann man das verbessern?
 
@@ -89,7 +79,7 @@ Wo können bei dieser Tabelle Probleme auftreten (Inkonsistenz oder Redundanz) u
 | 2 | Meier | Susi | 2004 | 8704 | Herrliberg | Zürich |
 | 5 | Notter | Norbert | 2008 | 8050, 8304 | Oerlikon, Wallisellen | Zürich |
 
-**Lösung:**
+### Lösung
 
 - Die P-Nr. 2 kommt zweimal vor. Sie ist nicht eindeutig und kann so kein Primärschlüssel sein.
 - Susi Meier steht zweimal mit zwei verschiedenen Wohnorten (Wettingen und Herrliberg). Das ist ein Widerspruch (Inkonsistenz).
@@ -97,11 +87,9 @@ Wo können bei dieser Tabelle Probleme auftreten (Inkonsistenz oder Redundanz) u
 - Oerlikon und Zürich stehen mehrmals da (Redundanz). Wenn sich etwas ändert, muss man jede Zeile ändern.
 - Wenn man Anna Egger löscht, ist auch der Ort Jona weg.
 
-**Verbesserung:** Die Tabelle in zwei Tabellen aufteilen (Personen und Wohnort). Die Tabellen stehen weiter unten.
+Verbesserung: Die Tabelle in zwei Tabellen aufteilen (Personen und Wohnort). Die Tabellen stehen weiter unten.
 
----
-
-# 📖 Theorie: Anomalien (Seite 7)
+## Anomalien (Theorie)
 
 Anomalien sind Fehler, die wegen der schlechten Tabelle entstehen.
 
@@ -112,13 +100,11 @@ Anomalien sind Fehler, die wegen der schlechten Tabelle entstehen.
 | Lösch-Anomalie | Beim Löschen gehen Daten verloren, die man behalten wollte | Anna Egger löschen, dann ist Jona weg |
 | Unklare Domäne | Ein Feld enthält mehrere Werte | Norbert Notter hat zwei Wohnorte |
 
----
-
-# 📖 Theorie: Verbesserung mit zwei Tabellen (Seite 8 und 9)
+## Verbesserung mit zwei Tabellen (Theorie)
 
 Die Daten werden auf zwei Tabellen (Entitäten) aufgeteilt. Die PLZ verbindet die beiden.
 
-**Personen**
+### Personen
 
 | P-Nr. | Name | Vorname | Jahrgang | PLZ |
 |-------|------|---------|----------|-----|
@@ -128,7 +114,7 @@ Die Daten werden auf zwei Tabellen (Entitäten) aufgeteilt. Die PLZ verbindet di
 | 4 | Egger | Anna | 2003 | 8645 |
 | 5 | Notter | Norbert | 2008 | 8050 |
 
-**Wohnort**
+### Wohnort
 
 | PLZ | Ort | Kanton |
 |-----|-----|--------|
@@ -139,29 +125,24 @@ Die Daten werden auf zwei Tabellen (Entitäten) aufgeteilt. Die PLZ verbindet di
 | 6312 | Steinhausen | Zug |
 | 8304 | Wallisellen | Zürich |
 
-Bemerkungen:
+Bei Susi Meier ist Wettingen der aktuelle Wohnort. Norbert Notter kann hier nur einen Wohnort haben. Mehrere Wohnorte gehen erst in einer späteren Version.
 
-- Bei Susi Meier ist Wettingen der aktuelle Wohnort.
-- Norbert Notter kann hier nur einen Wohnort haben. Mehrere Wohnorte gehen erst in einer späteren Version.
-
----
-
-# ✏️ Aufgabe: ERD der zwei Tabellen (Seite 9)
+## Aufgabe: ERD der zwei Tabellen (Seite 9)
 
 Wie sieht das Entity-Relationship-Diagramm (ERD) von Personen und Wohnort aus, und welche Kardinalität hat die Beziehung?
 
-**Lösung:** Die Beziehung ist **mc:1**.
+### Lösung
 
-- Eine Person wohnt an genau einem Wohnort (1).
-- An einem Wohnort wohnen keine, eine oder mehrere Personen (mc).
+Die Beziehung ist mc:1.
 
 ```
 Personen  mc ———— 1  Wohnort
 ```
 
----
+- Eine Person wohnt an genau einem Wohnort (1).
+- An einem Wohnort wohnen keine, eine oder mehrere Personen (mc).
 
-# 📖 Theorie: Kardinalitäten (Seite 10)
+## Kardinalitäten (Theorie)
 
 Zwischen zwei Entitäten gibt es vier Kardinalitäten:
 
@@ -172,20 +153,15 @@ Zwischen zwei Entitäten gibt es vier Kardinalitäten:
 | m | hat genau eine oder mehrere Entsprechungen |
 | mc | hat keine, eine oder mehrere Entsprechungen |
 
-Die Zahl bei einer Entität sagt, wie viele davon zur anderen Entität gehören.
-
-**Beispiel:**
+Die Zahl bei einer Entität sagt, wie viele davon zur anderen Entität gehören. Beispiel:
 
 ```
 Mutter  1 ———— m  Kind
 ```
 
-- Die Mutter hat ein oder mehrere Kinder (m).
-- Jedes Kind gehört zu genau einer Mutter (1).
+Die Mutter hat ein oder mehrere Kinder (m). Jedes Kind gehört zu genau einer Mutter (1).
 
----
-
-# 📖 Theorie: ERM und ERD (Seite 11)
+## ERM und ERD (Theorie)
 
 Diese Darstellung heisst Entitäten-Beziehungsdiagramm (Entity-Relationship-Diagramm, kurz ERD).
 
@@ -196,9 +172,7 @@ Diese Darstellung heisst Entitäten-Beziehungsdiagramm (Entity-Relationship-Diag
 | Inhalt | Entitäten, Attribute und Beziehungen | Zeichen wie Rechtecke für die Entitäten |
 | Zwischentabellen | Noch nicht eingezeichnet | Eingezeichnet |
 
----
-
-# 📖 Theorie: Beziehungstypen (Seite 12)
+## Beziehungstypen (Theorie)
 
 Beispiele mit Personen und Autos:
 
@@ -218,7 +192,7 @@ Beispiel mit Geschäften und Lebensmitteln:
 |-----|-----------|
 | m:mc | Ein Geschäft verkauft kein, ein oder mehrere Lebensmittel. Ein Lebensmittel gibt es in einem oder mehreren Geschäften. |
 | mc:mc | Ein Geschäft hat keine, eine oder mehrere Gattungen. Eine Gattung gibt es in keinem, einem oder mehreren Geschäften. |
-| m:m | Viele auf beiden Seiten. Das geht nicht direkt, es braucht eine **Zwischentabelle**. |
+| m:m | Viele auf beiden Seiten. Das geht nicht direkt, es braucht eine Zwischentabelle. |
 
 Bei m:m wird eine Zwischentabelle eingefügt. Aus einer Beziehung werden zwei:
 
@@ -226,28 +200,20 @@ Bei m:m wird eine Zwischentabelle eingefügt. Aus einer Beziehung werden zwei:
 Geschäft  1 ———— m  Zwischentabelle  m ———— 1  Lebensmittelgattung
 ```
 
----
+## Beziehungsarten (Theorie)
 
-# 📖 Theorie: Beziehungsarten (Seite 13)
+Die Beziehungstypen gehören zu drei Gruppen: 🟥 hierarchisch, 🟩 konditionell und 🟦 netzwerkförmig.
 
-Die Beziehungstypen gehören zu drei Gruppen:
-
-- 🟥 Hierarchische Beziehungen
-- 🟩 Konditionelle Beziehungen
-- 🟦 Netzwerkförmige Beziehungen
-
-| Tabelle 1 \ Tabelle 2 | 1 | c | m | mc |
+| Tabelle 1 \\ Tabelle 2 | 1 | c | m | mc |
 |:----------------------:|:---:|:---:|:---:|:---:|
 | **1** | ⬜ 1:1 | 🟥 1:c | 🟥 1:m | 🟥 1:mc |
 | **c** | 🟥 c:1 | 🟩 c:c | 🟩 c:m | 🟩 c:mc |
 | **m** | 🟥 m:1 | 🟩 m:c | 🟦 m:m | 🟦 m:mc |
 | **mc** | 🟥 mc:1 | 🟩 mc:c | 🟦 mc:m | 🟦 mc:mc |
 
-**Hinweis:** 1:1 (⬜) ist in diesem Modul noch kein Thema. Wenn zwei Entitäten in einer 1:1-Beziehung stehen, kann man sie zu einer Entität zusammenfassen. In späteren Modulen gilt das nicht mehr.
+Hinweis: 1:1 ist in diesem Modul noch kein Thema. Wenn zwei Entitäten in einer 1:1-Beziehung stehen, kann man sie zu einer Entität zusammenfassen. In späteren Modulen gilt das nicht mehr.
 
----
-
-# 📖 Theorie: ERD Kardinalität, Beispiele (Seite 14)
+## ERD Kardinalität, Beispiele (Theorie)
 
 ```
 ┌───────────┐ 1      1 ┌───────────┐
@@ -269,13 +235,13 @@ Die Beziehungstypen gehören zu drei Gruppen:
 | Museum 1:mc Kunstwerk | Ein Museum (Master) hat keine, eine oder mehrere Kunstwerke (Detail). Ein Kunstwerk gehört zu genau einem Museum. |
 | Student mc:mc Professor | Auf beiden Seiten können beliebig viele Entitäten stehen |
 
----
-
-# ✏️ Aufgabe: Beziehungstyp der Personen-Aufgabe (Seite 15)
+## Aufgabe: Beziehungstyp der Personen-Aufgabe (Seite 15)
 
 Wie lautet der Beziehungstyp von Personen und Wohnort?
 
-**Lösung:** **mc:1**. Das ist eine hierarchische Beziehung (🟥).
+### Lösung
+
+Die Beziehung ist mc:1. Das ist eine hierarchische Beziehung (🟥).
 
 ```
 ┌───────────┐ mc     1 ┌───────────┐
@@ -286,13 +252,11 @@ Wie lautet der Beziehungstyp von Personen und Wohnort?
 - Eine Person hat genau einen Wohnort (1).
 - Ein Wohnort hat keine, eine oder mehrere Personen (mc).
 
----
-
-# ✏️ Aufgabe: Kardinalität bestimmen (Seite 17)
+## Aufgabe: Kardinalität bestimmen (Seite 17)
 
 In welcher Beziehung stehen diese Entitäten? Bei einigen muss man die Situation genauer beschreiben.
 
-**Lösung:**
+### Lösung
 
 | Nr. | Beziehung | Typ | Erklärung |
 |-----|-----------|-----|-----------|
