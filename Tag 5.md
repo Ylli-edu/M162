@@ -217,7 +217,7 @@ Beispiel mit Geschäften und Lebensmitteln:
 | Typ | Bedeutung |
 |-----|-----------|
 | m:mc | Ein Geschäft verkauft kein, ein oder mehrere Lebensmittel. Ein Lebensmittel gibt es in einem oder mehreren Geschäften. |
-| mc:mc | Beides ist möglich: keins, eins oder mehrere. |
+| mc:mc | Ein Geschäft hat keine, eine oder mehrere Gattungen. Eine Gattung gibt es in keinem, einem oder mehreren Geschäften. |
 | m:m | Viele auf beiden Seiten. Das geht nicht direkt, es braucht eine **Zwischentabelle**. |
 
 Bei m:m wird eine Zwischentabelle eingefügt. Aus einer Beziehung werden zwei:
