@@ -8,11 +8,13 @@
 
 ---
 
-### 1. Relationale Datenbank (Theorie)
+# 📖 Teil 1: Theorie
+
+## 1. Relationale Datenbank
 
 Eine relationale Datenbank speichert Daten in Tabellen. Die Tabellen sind über Beziehungen miteinander verbunden. Man arbeitet mit SQL, zum Beispiel in MySQL, MariaDB oder Oracle. Das Gegenstück sind noSQL-Datenbanken wie MongoDB (Modul 165).
 
-### 2. Erwartungen an eine relationale Datenbank (Theorie)
+## 2. Erwartungen an eine relationale Datenbank
 
 | Erwartung | Bedeutung |
 |-----------|-----------|
@@ -24,7 +26,7 @@ Eine relationale Datenbank speichert Daten in Tabellen. Die Tabellen sind über 
 | Redundanzfrei | Jede Information steht nur einmal da, sonst können sich die Kopien widersprechen |
 | Datenunabhängige Apps | Bei Datenänderungen funktionieren Eingabemasken und Programme weiter |
 
-### 3. Begriffe einer Tabelle (Theorie)
+## 3. Begriffe einer Tabelle
 
 | Begriff | Bedeutung | Beispiel |
 |---------|-----------|----------|
@@ -35,7 +37,11 @@ Eine relationale Datenbank speichert Daten in Tabellen. Die Tabellen sind über 
 | Primärschlüssel | Attribut, das jede Zeile eindeutig macht | P-Nr. |
 | Domäne | Datentyp der Werte einer Spalte | Integer (ganze Zahl), Varchar (Text) |
 
-### Aufgabe: Fragen zur Tabelle Personen
+---
+
+# ✏️ Teil 2: Aufgaben
+
+## Aufgabe: Fragen zur Tabelle Personen
 
 Die Tabelle aus dem Slide:
 
@@ -45,6 +51,8 @@ Die Tabelle aus dem Slide:
 | 2 | Meier | Susi | 2004 | 5430 | Wettingen | Aargau |
 | 3 | Huber | Max | 2005 | 8050 | Oerlikon | Zürich |
 | 4 | Egger | Anna | 2003 | 8645 | Jona | St. Gallen |
+
+**Lösung:**
 
 | Nr. | Frage | Antwort |
 |-----|-------|---------|
