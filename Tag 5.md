@@ -39,7 +39,7 @@ Eine relationale Datenbank speichert Daten in Tabellen. Die Tabellen sind über 
 
 ---
 
-# ✏️ Aufgabe: Fragen zur Tabelle Personen
+# ✏️ Aufgabe: Fragen zur Tabelle Personen (Seite 4)
 
 Die Tabelle aus dem Slide:
 
@@ -76,7 +76,7 @@ Redundanz ist gefährlich, weil sich die doppelten Einträge später widersprech
 
 ---
 
-# ✏️ Aufgabe: Probleme in der Tabelle finden
+# ✏️ Aufgabe: Probleme in der Tabelle finden (Seite 6)
 
 Wo können bei dieser Tabelle Probleme auftreten (Inkonsistenz oder Redundanz) und wie kann man das verbessern?
 
@@ -91,17 +91,63 @@ Wo können bei dieser Tabelle Probleme auftreten (Inkonsistenz oder Redundanz) u
 
 **Lösung:**
 
-**Probleme:**
-
 - Die P-Nr. 2 kommt zweimal vor. Sie ist nicht eindeutig und kann so kein Primärschlüssel sein.
 - Susi Meier steht zweimal mit zwei verschiedenen Wohnorten (Wettingen und Herrliberg). Das ist ein Widerspruch (Inkonsistenz).
 - Norbert Notter hat in einem Feld zwei PLZ und zwei Orte. In ein Feld gehört nur ein Wert.
 - Oerlikon und Zürich stehen mehrmals da (Redundanz). Wenn sich etwas ändert, muss man jede Zeile ändern.
 - Wenn man Anna Egger löscht, ist auch der Ort Jona weg.
 
-**Verbesserung:** Die Tabelle in zwei Tabellen aufteilen:
+**Verbesserung:** Die Tabelle in zwei Tabellen aufteilen (Personen und Wohnort). Die Tabellen stehen weiter unten.
 
-- Personen (P-Nr., Name, Vorname, Jahrgang, PLZ)
-- Wohnort (PLZ, Ort, Kanton)
+---
 
-So steht jeder Ort nur einmal da. Die Personen sind über die PLZ mit dem Ort verbunden.
+# 📖 Theorie: Anomalien (Seite 7)
+
+Anomalien sind Fehler, die wegen der schlechten Tabelle entstehen.
+
+| Anomalie | Was passiert | Beispiel |
+|----------|--------------|----------|
+| Einfüge-Anomalie | Ohne eindeutigen Primärschlüssel kann man keine neuen Einträge machen | P-Nr. 2 kommt doppelt vor |
+| Änderungs-Anomalie | Eine Änderung wird nur an einer Stelle gemacht, und die Daten widersprechen sich | Susi Meier hat zwei Wohnorte |
+| Lösch-Anomalie | Beim Löschen gehen Daten verloren, die man behalten wollte | Anna Egger löschen, dann ist Jona weg |
+| Unklare Domäne | Ein Feld enthält mehrere Werte | Norbert Notter hat zwei Wohnorte |
+
+---
+
+# 📖 Theorie: Verbesserung mit zwei Tabellen (Seite 8 und 9)
+
+Die Daten werden auf zwei Tabellen (Entitäten) aufgeteilt. Die PLZ verbindet die beiden.
+
+**Personen**
+
+| P-Nr. | Name | Vorname | Jahrgang | PLZ |
+|-------|------|---------|----------|-----|
+| 1 | Muster | Felix | 2001 | 8050 |
+| 2 | Meier | Susi | 2004 | 5430 |
+| 3 | Huber | Max | 2005 | 8050 |
+| 4 | Egger | Anna | 2003 | 8645 |
+| 5 | Notter | Norbert | 2008 | 8050 |
+
+**Wohnort**
+
+| PLZ | Ort | Kanton |
+|-----|-----|--------|
+| 8050 | Oerlikon | Zürich |
+| 8704 | Herrliberg | Zürich |
+| 8645 | Jona | St. Gallen |
+| 5430 | Wettingen | Aargau |
+| 6312 | Steinhausen | Zug |
+| 8304 | Wallisellen | Zürich |
+
+Bemerkungen:
+
+- Bei Susi Meier ist Wettingen der aktuelle Wohnort.
+- Norbert Notter kann hier nur einen Wohnort haben. Mehrere Wohnorte gehen erst in einer späteren Version.
+
+---
+
+# ✏️ Aufgabe: ERD der zwei Tabellen (Seite 9)
+
+Wie sieht das Entity-Relationship-Diagramm (ERD) von Personen und Wohnort aus, und welche Kardinalität hat die Beziehung?
+
+**Lösung:** Dafür braucht man zuerst die Kardinalitäten (Theorie auf Seite 10). Die Lösung folgt dort.
