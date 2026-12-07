@@ -270,3 +270,143 @@ In welcher Beziehung stehen diese Entitäten? Bei einigen muss man die Situation
 | 8 | Person : Telefonnummer | 1:mc | Eine Person hat keine, eine oder mehrere Nummern. Eine Nummer gehört einer Person. |
 | 9 | Fahrer : Fahrzeug | mc:mc | Ein Fahrer fährt kein, ein oder mehrere Fahrzeuge. Ein Fahrzeug hat keinen, einen oder mehrere Fahrer. |
 | 10 | CH-Bürger : CH-Pass | 1:c | Gemeint ist der gültige Pass. Ein Bürger hat keinen oder einen Pass. Ein Pass gehört genau einem Bürger. |
+
+## ERD mit Attributen (Theorie)
+
+Im ERD kann man auch die Attribute der Entitäten dazuschreiben. Der Primärschlüssel ist mit * markiert.
+
+```
+┌───────────┐ mc     1 ┌───────────┐
+│ Personen  ├──────────┤  Wohnort  │
+└───────────┘          └───────────┘
+ * P-Nr.                * PLZ
+   Name                   Ort
+   Vorname                Kanton
+   Jahrgang
+   PLZ
+```
+
+Personen hat fünf Attribute, Wohnort hat drei.
+
+| Begriff | Bedeutung | Beispiel |
+|---------|-----------|----------|
+| Primärschlüssel (PK) | Macht jede Zeile eindeutig, im ERD mit * markiert | P-Nr. bei Personen, PLZ bei Wohnort |
+| Fremdschlüssel (FK) | Verweist auf den Primärschlüssel einer anderen Tabelle und verbindet so die Tabellen | PLZ bei Personen |
+
+## Netzwerkförmige Beziehung (Theorie)
+
+mc:mc ist eine netzwerkförmige Beziehung. Sie kann in einer relationalen Datenbank nicht direkt umgesetzt werden. Man braucht eine Zwischentabelle. Sie macht aus mc:mc zwei Beziehungen, 1:mc und mc:1. Das gilt auch für m:mc und m:m.
+
+Beispiel Student und Professor:
+
+```
+Student  mc ———— mc  Professor
+
+Student  1 ———— mc  StudentProfessor  mc ———— 1  Professor
+```
+
+### Student
+
+| S-ID (PK) | Name |
+|-----------|------|
+| 1 | Felix |
+| 2 | Susi |
+| 3 | Max |
+| 4 | Anna |
+| 5 | Donald |
+
+### StudentProfessor
+
+| S-ID (PK) | L-ID (PK) |
+|-----------|-----------|
+| 1 | 2 |
+| 4 | 2 |
+| 1 | 1 |
+| 4 | 1 |
+| 2 | 3 |
+| 3 | 3 |
+| 2 | 2 |
+| 3 | 2 |
+
+### Professor
+
+| L-ID (PK) | Name |
+|-----------|------|
+| 1 | Lämpel |
+| 2 | Arnold |
+| 3 | Pestalozzi |
+
+In der Zwischentabelle bilden S-ID und L-ID zusammen den Primärschlüssel. Beide sind auch Fremdschlüssel.
+
+## Aufgabe: Mehrere Wohnorte bei Norbert Notter (Seite 19 und 21)
+
+Norbert Notter hat zwei Wohnorte (PLZ 8050 und 8304). Wie kann man das in den Tabellen richtig umsetzen?
+
+### Lösung
+
+Eine Person kann mehrere Wohnorte haben, und an einem Wohnort können mehrere Personen wohnen. Das ist eine netzwerkförmige Beziehung. Darum braucht es eine Zwischentabelle PersonOrt. Die Spalte PLZ kommt aus der Tabelle Personen heraus.
+
+```
+Personen  1 ———— m  PersonOrt  mc ———— 1  Wohnort
+```
+
+### Personen
+
+| P-Nr. (PK) | Name | Vorname | Jahrgang |
+|------------|------|---------|----------|
+| 1 | Muster | Felix | 2001 |
+| 2 | Meier | Susi | 2004 |
+| 3 | Huber | Max | 2005 |
+| 4 | Egger | Anna | 2003 |
+| 5 | Notter | Norbert | 2008 |
+
+### PersonOrt
+
+| P-Nr. (PK, FK) | PLZ (PK, FK) |
+|----------------|--------------|
+| 1 | 8050 |
+| 2 | 5430 |
+| 3 | 8050 |
+| 4 | 8645 |
+| 5 | 8050 |
+| 5 | 8304 |
+
+Die Tabelle Wohnort bleibt gleich. Norbert Notter steht jetzt zweimal in PersonOrt, einmal pro Wohnort. In Personen steht er nur einmal.
+
+## Aufgabe: Netzwerkförmige Beziehungen finden (Seite 23)
+
+Welche der zehn Beziehungen von Seite 17 sind netzwerkförmig (m:m, m:mc, mc:m oder mc:mc)? Zeichne sie mit der Zwischentabelle.
+
+### Lösung
+
+Netzwerkförmig sind Nr. 3, 5 und 9.
+
+```
+Dozent  m ———— mc  Lernender
+Dozent  1 ———— mc  Unterricht  m ———— 1  Lernender
+
+Arzt  mc ———— m  Fachgebiet
+Arzt  1 ———— m  ArztFachgebiet  mc ———— 1  Fachgebiet
+
+Fahrer  mc ———— mc  Fahrzeug
+Fahrer  1 ———— mc  FahrerFahrzeug  mc ———— 1  Fahrzeug
+```
+
+Die Zwischentabelle hat jeweils die Primärschlüssel der beiden Tabellen als Fremdschlüssel. Zusammen sind sie der Primärschlüssel.
+
+## Aufgabe: Weitere netzwerkförmige Beziehungen (Seite 23)
+
+Finde weitere Entitäten, die netzwerkförmig zusammenhängen, und zeichne sie mit Zwischentabelle.
+
+### Lösung
+
+```
+Schüler  mc ———— m  Fach
+Schüler  1 ———— m  Belegung  mc ———— 1  Fach
+
+Kunde  mc ———— mc  Produkt
+Kunde  1 ———— mc  Bestellung  mc ———— 1  Produkt
+```
+
+- Ein Schüler hat ein oder mehrere Fächer. Ein Fach hat keinen, einen oder mehrere Schüler. Die Zwischentabelle Belegung hat S-Nr. und F-Nr.
+- Ein Kunde bestellt kein, ein oder mehrere Produkte. Ein Produkt wird von keinem, einem oder mehreren Kunden bestellt. Die Zwischentabelle Bestellung hat K-Nr. und Produkt-Nr.
