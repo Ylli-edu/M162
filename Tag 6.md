@@ -60,7 +60,7 @@ Musikgruppe  1 ———— mc  Musiktitel  mc ———— 1  Genre
 
 | Tabelle | Attribut | Domäne | Schlüssel |
 |---|---|---|---|
-| **Musiktitel** | ISRC | Varchar(12) | PK |
+| **Musiktitel** | ISRC | Varchar | PK |
 |  | Name | Varchar |  |
 |  | Dauer_Sek | Integer |  |
 |  | Favorit | Boolean |  |
