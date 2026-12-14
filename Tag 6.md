@@ -50,6 +50,8 @@ Das Aussaatdatum und die angebaute Fläche kommen in die Tabelle Anbau, weil sie
 
 Ich möchte meine Musik in einer Datenbank speichern. Jeder Titel hat eine Musikgruppe und genau ein Genre.
 
+Diese Aufgabe habe ich auch in Excel gelöst (Datei "Lösung Teil5.xlsx", Tab Musiksammlung).
+
 ### Lösung
 
 ```
@@ -132,6 +134,8 @@ Die Menge in Kilogramm kommt in die Tabelle Transport, weil sie vom Lastwagen un
 ## Aufgabe: Ticketservice (Seite 4)
 
 Ein Fussballstadion möchte seine Sitzplätze im Internet verkaufen.
+
+Diese Aufgabe habe ich auch in Excel gelöst (Datei "Lösung Teil5.xlsx", Tab Ticketservice).
 
 ### Offene Fragen
 
