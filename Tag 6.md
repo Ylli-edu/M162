@@ -104,14 +104,15 @@ Depot  1 ———— mc  Lastwagen  1 ———— mc  Transport  mc ———�
 |  | Marke | Varchar |  |
 |  | MaxNutzlast_kg | Integer |  |
 |  | DepotNr | Integer | FK |
-| **Gefahrgut** | UN_Nummer | Varchar(4) | PK |
+| **Gefahrgut** | UN_Nummer | Varchar | PK |
 |  | Bezeichnung | Varchar |  |
 |  | Gefahrgutklasse | Varchar |  |
-| **Transport** | Kontrollschild | Varchar | PK, FK |
-|  | UN_Nummer | Varchar(4) | PK, FK |
+| **Transport** | TransportID | Integer | PK |
+|  | Kontrollschild | Varchar | FK |
+|  | UN_Nummer | Varchar | FK |
 |  | Menge_kg | Integer |  |
 
-Lastwagen und Gefahrgut sind mc:mc, darum gibt es die Zwischentabelle Transport. Die Kilogramm stehen dort, weil sie zu Lastwagen **und** Gefahrgut gehören. Kontrollschild und UN_Nummer bilden zusammen den PK.
+Lastwagen und Gefahrgut sind mc:mc, darum gibt es die Zwischentabelle Transport. Die Kilogramm stehen dort, weil sie zu Lastwagen **und** Gefahrgut gehören.
 
 ## Aufgabe: Ticketservice (Seite 4 und 30)
 
@@ -200,7 +201,7 @@ Buch  mc ———— 1  Autor
 |---|---|---|---|---|---|
 | BuchID | Integer | ✔ | | ✔ | ✔ |
 | Titel | Varchar | | | ✔ | |
-| ISBN | Varchar(13) | | | ✔ | ✔ |
+| ISBN | Varchar | | | ✔ | ✔ |
 | Erscheinungsjahr | Integer | | | | |
 | AutorID | Integer | | ✔ | ✔ | |
 
