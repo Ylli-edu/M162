@@ -8,25 +8,23 @@
 
 ## Datenbankdesign (Theorie)
 
-Heute habe ich aus Vorgaben eine Datenbank geplant. Ich gehe so vor:
+So plane ich eine Datenbank aus Vorgaben:
 
-1. Die Vorgaben lesen.
-2. Die Entitäten suchen. Das werden die Tabellen.
-3. Die Attribute und Domänen suchen. Das sind die Spalten und ihr Datentyp.
-4. Die Schlüssel bestimmen (PK und FK).
-5. Die Beziehungen einzeichnen (ERD). Bei mc:mc braucht es eine Zwischentabelle.
+1. **Entitäten** suchen. Das werden die Tabellen.
+2. **Attribute** und **Domänen** suchen. Das sind die Spalten und ihr Datentyp.
+3. **Schlüssel** bestimmen: PK macht jede Zeile eindeutig, FK zeigt auf eine andere Tabelle.
+4. **Beziehungen** zeichnen (ERD mit 1, c, m, mc).
+5. Bei **viele zu viele** (m:m, m:mc, mc:mc) eine **Zwischentabelle** einfügen.
+
+Infos, die zu beiden Seiten gehören (z. B. Datum oder Menge), kommen in die Zwischentabelle.
 
 ## Aufgabe: Landwirtschaft (Seite 1)
 
-Ein Betrieb möchte seine Felder und Pflanzen verwalten. Auf einem Feld können mehrere Pflanzen wachsen, und eine Pflanze kann auf mehreren Feldern wachsen.
+Felder und Nutzpflanzen verwalten. Für jeden Anbau sollen Aussaatdatum und Fläche gespeichert werden.
 
 ### Lösung
 
-Die Beziehung ist mc:mc. Darum braucht es die Zwischentabelle Anbau.
-
 ```
-Feld  mc ———— mc  Nutzpflanze
-
 Feld  1 ———— mc  Anbau  mc ———— 1  Nutzpflanze
 ```
 
@@ -44,13 +42,11 @@ Feld  1 ———— mc  Anbau  mc ———— 1  Nutzpflanze
 |  | Aussaatdatum | Date |  |
 |  | AngebauteFlaeche_m2 | Integer |  |
 
-Das Aussaatdatum und die angebaute Fläche kommen in die Tabelle Anbau, weil sie zu einem bestimmten Feld und einer bestimmten Pflanze gehören.
+Feld und Nutzpflanze sind mc:mc, darum gibt es die Zwischentabelle Anbau. Datum und Fläche stehen dort, weil sie zu Feld **und** Pflanze gehören.
 
-## Aufgabe: Musiksammlung (Seite 2)
+## Aufgabe: Musiksammlung (Seite 2 und 29)
 
-Ich möchte meine Musik in einer Datenbank speichern. Jeder Titel hat eine Musikgruppe und genau ein Genre.
-
-Diese Aufgabe habe ich auch in Excel gelöst (Datei "Lösung Teil5.xlsx", Tab Musiksammlung).
+Musiktitel mit Gruppe, Genre, Dauer und Favorit verwalten.
 
 ### Lösung
 
@@ -60,7 +56,7 @@ Musikgruppe  1 ———— mc  Musiktitel  mc ———— 1  Genre
 
 | Tabelle | Attribut | Domäne | Schlüssel |
 |---|---|---|---|
-| **Musiktitel** | ISRC | Varchar | PK |
+| **Musiktitel** | ISRC | Varchar(12) | PK |
 |  | Name | Varchar |  |
 |  | Dauer_Sek | Integer |  |
 |  | Favorit | Boolean |  |
@@ -71,40 +67,27 @@ Musikgruppe  1 ———— mc  Musiktitel  mc ———— 1  Genre
 | **Genre** | GenreID | Integer | PK |
 |  | Name | Varchar |  |
 
-### Zusatz für Lernturbos
+Ein Titel hat genau eine Gruppe und ein Genre. Darum braucht es keine Zwischentabelle, nur zwei FK im Musiktitel.
 
-Statt einer Gruppe spielen einzelne Musiker. Ein Titel hat einen oder mehrere Musiker, und ein Musiker kann bei mehreren Titeln spielen.
+Diese Aufgabe habe ich auch in Excel gelöst (Datei "Lösung Teil5.xlsx", Tab Musiksammlung).
 
-```
-Musiktitel  1 ———— m  Titel_Musiker  mc ———— 1  Musiker
-```
-
-| Tabelle | Attribut | Domäne | Schlüssel |
-|---|---|---|---|
-| **Musiker** | MusikerID | Integer | PK |
-|  | Name | Varchar |  |
-| **Titel_Musiker** | ISRC | Varchar(12) | PK, FK |
-|  | MusikerID | Integer | PK, FK |
-
-Die Tabelle Musikgruppe und die GruppenID braucht es dann nicht mehr.
-
-## Aufgabe: Gefahrguttransporte (Seite 3)
-
-Eine Firma transportiert gefährliche Güter mit Lastwagen. Jeder Lastwagen steht in einem Depot.
-
-### Begriffe (Theorie)
+## Gefahrgut (Theorie)
 
 | Begriff | Bedeutung |
 |---|---|
-| Gefahrgut | Sachen, die beim Transport für Menschen, Tiere oder Umwelt gefährlich sein können |
-| UN-Nummer | Nummer mit 4 Stellen. Sie zeigt, um welchen Stoff es geht |
-| Gefahrgutklasse | Zeigt die Art der Gefahr. Es gibt die Klassen 1 bis 9 |
+| Gefahrgut | Sachen, die beim Transport für Menschen, Tiere oder Umwelt gefährlich sind |
+| UN-Nummer | Nummer mit 4 Stellen, zeigt den Stoff |
+| Gefahrgutklasse | Zeigt die Art der Gefahr (Klasse 1 bis 9) |
 
 | UN-Nummer | Stoff | Klasse |
 |---|---|---|
 | 1203 | Benzin | 3 (brennbare Flüssigkeit) |
 | 1830 | Schwefelsäure | 8 (ätzend) |
 | 0336 | Feuerwerkskörper | 1 (explosiv) |
+
+## Aufgabe: Gefahrguttransporte (Seite 3)
+
+Lastwagen, Depots und Gefahrgüter verwalten. Zusätzlich soll gespeichert werden, wie viele Kilogramm ein Lastwagen von einem Gefahrgut transportiert.
 
 ### Lösung
 
@@ -129,13 +112,11 @@ Depot  1 ———— mc  Lastwagen  1 ———— mc  Transport  mc ———�
 |  | UN_Nummer | Varchar(4) | FK |
 |  | Menge_kg | Integer |  |
 
-Die Menge in Kilogramm kommt in die Tabelle Transport, weil sie vom Lastwagen und vom Gefahrgut abhängt.
+Lastwagen und Gefahrgut sind mc:mc, darum gibt es die Zwischentabelle Transport. Die Kilogramm stehen dort, weil sie zu Lastwagen **und** Gefahrgut gehören.
 
-## Aufgabe: Ticketservice (Seite 4)
+## Aufgabe: Ticketservice (Seite 4 und 30)
 
-Ein Fussballstadion möchte seine Sitzplätze im Internet verkaufen.
-
-Diese Aufgabe habe ich auch in Excel gelöst (Datei "Lösung Teil5.xlsx", Tab Ticketservice).
+Sitzplätze für ein Fussballstadion im Internet verkaufen.
 
 ### Offene Fragen
 
@@ -191,15 +172,28 @@ Kunde  1 ———— mc  Saisonkarte  mc ———— 1  Sitzplatz
 |  | Saison | Varchar |  |
 |  | Preis | Decimal |  |
 
+Ein Ticket verbindet Spiel, Sitzplatz und Kunde. Bei der Abendkasse gibt es keinen Kunden, darum steht beim Kunden c.
+
+Diese Aufgabe habe ich auch in Excel gelöst (Datei "Lösung Teil5.xlsx", Tab Ticketservice).
+
+## NOT NULL und UNIQUE (Theorie)
+
+| Regel | Bedeutung |
+|---|---|
+| NOT NULL | Das Feld darf nicht leer sein |
+| UNIQUE | Der Wert darf nur einmal vorkommen |
+
+Ein PK ist immer NOT NULL und UNIQUE.
+
 ## Aufgabe: Buch und Autor (Seite 27)
 
 Ergänze die Entitäten mit sinnvollen Attributen.
 
+### Lösung
+
 ```
 Buch  mc ———— 1  Autor
 ```
-
-### Lösung
 
 **Buch**
 
@@ -220,28 +214,28 @@ Buch  mc ———— 1  Autor
 | Name | Varchar | | | ✔ | |
 | Geburtsdatum | Date | | | | |
 
-- **NOT NULL:** Das Feld darf nicht leer sein.
-- **UNIQUE:** Der Wert darf nur einmal vorkommen.
-- Der FK AutorID ist im Buch, weil ein Buch genau einen Autor hat.
+Der FK AutorID steht im Buch, weil ein Buch genau einen Autor hat.
 
-## Schlussfolgerung (Seite 28)
+## Schlussfolgerung (Theorie)
 
-- Eine relationale Datenbank ist sauber, konsistent und ohne Redundanz.
-- Netzwerkförmige Beziehungen gehen nicht direkt. Man macht sie mit einer Zwischentabelle zu hierarchischen oder konditionellen Beziehungen.
-- Nachteil: Für eine Abfrage wie "Welche Personen wohnen im Kanton Zürich?" muss man die Tabellen wieder zusammenführen (Join). Bei vielen Daten ist das langsam.
-- Darum muss man vorher entscheiden: relationale Datenbank oder noSQL.
+- ✅ Eine relationale Datenbank ist sauber, konsistent und ohne Redundanz.
+- ✅ Netzwerkförmige Beziehungen werden mit einer Zwischentabelle zu hierarchischen oder konditionellen.
+- ❌ Für Abfragen muss man die Tabellen wieder zusammenführen (Join). Bei vielen Daten ist das langsam.
+- 👉 Darum vorher entscheiden: relationale Datenbank oder noSQL.
 
-**Lösung der Beispielfrage:** "Welche Personen wohnen im Kanton Zürich?"
+## Aufgabe: Welche Personen wohnen im Kanton Zürich? (Seite 28)
 
-1. Wohnort: Zürich hat die PLZ 8050, 8704 und 8304.
-2. PersonOrt: Diese PLZ haben die P-Nr. 1, 3 und 5.
-3. Personen: Felix Muster, Max Huber und Norbert Notter.
+### Lösung
 
-Seite 29 und 30 sind die Musiksammlung und der Ticketservice. Die Lösungen stehen weiter oben.
+1. **Wohnort:** Zürich hat die PLZ 8050, 8704 und 8304.
+2. **PersonOrt:** Diese PLZ haben die P-Nr. 1, 3 und 5.
+3. **Personen:** Felix Muster, Max Huber und Norbert Notter.
+
+Dafür braucht es alle drei Tabellen. Das ist ein Join.
 
 ## Was habe ich heute gelernt?
 
-- Ich kann aus Vorgaben die Entitäten, Attribute und Domänen herausfinden.
-- Ich weiss, wann es eine Zwischentabelle braucht.
-- Ich weiss, dass Infos wie Datum oder Menge in die Zwischentabelle gehören.
-
+- Ich kann aus Vorgaben Entitäten, Attribute und Domänen herausfinden.
+- Ich weiss, wann es eine Zwischentabelle braucht und was hineingehört.
+- Ich kenne NOT NULL und UNIQUE.
+- Ich weiss, was ein Join ist und warum er langsam sein kann.
