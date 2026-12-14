@@ -187,6 +187,13 @@ Kunde  1 ———— mc  Saisonkarte  mc ———— 1  Sitzplatz
 |  | Saison | Varchar |  |
 |  | Preis | Decimal |  |
 
+## Schlussfolgerung (Seite 28)
+
+- Eine relationale Datenbank ist sauber, konsistent und ohne Redundanz.
+- Netzwerkförmige Beziehungen gehen nicht direkt. Man macht sie mit einer Zwischentabelle zu hierarchischen oder konditionellen Beziehungen.
+- Nachteil: Für eine Abfrage wie "Welche Personen wohnen im Kanton Zürich?" muss man die Tabellen wieder zusammenführen (Join). Bei vielen Daten ist das langsam.
+- Darum muss man vorher entscheiden: relationale Datenbank oder noSQL.
+
 ## Was habe ich heute gelernt?
 
 - Ich kann aus Vorgaben die Entitäten, Attribute und Domänen herausfinden.
