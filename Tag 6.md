@@ -187,12 +187,53 @@ Kunde  1 ———— mc  Saisonkarte  mc ———— 1  Sitzplatz
 |  | Saison | Varchar |  |
 |  | Preis | Decimal |  |
 
+## Aufgabe: Buch und Autor (Seite 27)
+
+Ergänze die Entitäten mit sinnvollen Attributen.
+
+```
+Buch  mc ———— 1  Autor
+```
+
+### Lösung
+
+**Buch**
+
+| Attribut | Domäne | PK | FK | NOT NULL | UNIQUE |
+|---|---|---|---|---|---|
+| BuchID | Integer | ✔ | | ✔ | ✔ |
+| Titel | Varchar | | | ✔ | |
+| ISBN | Varchar(13) | | | ✔ | ✔ |
+| Erscheinungsjahr | Integer | | | | |
+| AutorID | Integer | | ✔ | ✔ | |
+
+**Autor**
+
+| Attribut | Domäne | PK | FK | NOT NULL | UNIQUE |
+|---|---|---|---|---|---|
+| AutorID | Integer | ✔ | | ✔ | ✔ |
+| Vorname | Varchar | | | ✔ | |
+| Name | Varchar | | | ✔ | |
+| Geburtsdatum | Date | | | | |
+
+- **NOT NULL:** Das Feld darf nicht leer sein.
+- **UNIQUE:** Der Wert darf nur einmal vorkommen.
+- Der FK AutorID ist im Buch, weil ein Buch genau einen Autor hat.
+
 ## Schlussfolgerung (Seite 28)
 
 - Eine relationale Datenbank ist sauber, konsistent und ohne Redundanz.
 - Netzwerkförmige Beziehungen gehen nicht direkt. Man macht sie mit einer Zwischentabelle zu hierarchischen oder konditionellen Beziehungen.
 - Nachteil: Für eine Abfrage wie "Welche Personen wohnen im Kanton Zürich?" muss man die Tabellen wieder zusammenführen (Join). Bei vielen Daten ist das langsam.
 - Darum muss man vorher entscheiden: relationale Datenbank oder noSQL.
+
+**Lösung der Beispielfrage:** "Welche Personen wohnen im Kanton Zürich?"
+
+1. Wohnort: Zürich hat die PLZ 8050, 8704 und 8304.
+2. PersonOrt: Diese PLZ haben die P-Nr. 1, 3 und 5.
+3. Personen: Felix Muster, Max Huber und Norbert Notter.
+
+Seite 29 und 30 sind die Musiksammlung und der Ticketservice. Die Lösungen stehen weiter oben.
 
 ## Was habe ich heute gelernt?
 
